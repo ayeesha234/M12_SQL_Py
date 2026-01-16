@@ -1,0 +1,29 @@
+-- Create PRODUCTS table
+CREATE TABLE IF NOT EXISTS PRODUCTS (
+    PRODUCT_ID INTEGER,
+    PRODUCT_NAME TEXT,
+    SUPPLIER_ID INTEGER,
+    CATEGORY_ID INTEGER,
+    UNIT TEXT,
+    PRICE REAL
+);
+
+-- Insert sample records into PRODUCTS table
+INSERT INTO PRODUCTS (PRODUCT_ID, PRODUCT_NAME, SUPPLIER_ID, CATEGORY_ID, UNIT, PRICE) VALUES
+(1, 'CHAI', 1, 1, '18 BOXES 20 BAGS', 18.00),
+(2, 'CHANG', 1, 1, '24-12 OZ BOTTLES', 19.00),
+(3, 'ANISEED SYRUP', 1, 2, '12-550 ML BOTTLES', 16.00),
+(4, 'CHEF ANTON SEASONING', 2, 2, '48-6 OZ JARS', 22.00),
+(5, 'CHEF ANTON MIX', 2, 2, '36 BOXES', 21.35);
+
+-- Query to count number of products
+SELECT COUNT(PRODUCT_ID) AS Product_Count
+FROM PRODUCTS;
+
+-- Query to find average price of products
+SELECT AVG(PRICE) AS Average_Price
+FROM PRODUCTS;
+
+-- Query to find total price of products
+SELECT SUM(PRICE) AS Total_Price
+FROM PRODUCTS;
